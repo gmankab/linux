@@ -4073,14 +4073,6 @@ install -m 644 $_kmap_basedir/kernel-map.json $_kmap_destbase/kernel-map-%{KVERR
 ### scripts
 ###
 
-%if %{with_tools}
-%post -n %{name}-tools-libs
-/sbin/ldconfig
-
-%postun -n %{name}-tools-libs
-/sbin/ldconfig
-%endif
-
 #
 # This macro defines a %%post script for a kernel*-devel package.
 #	%%kernel_devel_post [<subpackage>]

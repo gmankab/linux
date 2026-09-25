@@ -1326,14 +1326,14 @@ This package contains the kernel source perf library.
 
 %package -n libperf-devel
 Summary: Developement files for the perf library from kernel source
-Requires: libperf = %{version}-%{release}
+Requires: libperf = %{specrpmversion}-%{release}
 %description -n libperf-devel
 This package includes libraries and header files needed for development
 of applications which use perf library from kernel source.
 
 %package -n libperf-debuginfo
 Summary: Debug information for package libperf
-Requires: %{name}-debuginfo-common-%{_target_cpu} = %{version}-%{release}
+Requires: %{name}-debuginfo-common-%{_target_cpu} = %{specrpmversion}-%{release}
 AutoReqProv: no
 %description -n libperf-debuginfo
 This package provides debug information for the libperf package.
@@ -1371,12 +1371,12 @@ from the kernel source.
 
 %package -n %{name}-tools-libs-devel
 Summary: Assortment of tools for the Linux kernel
-Requires: %{name}-tools = %{version}-%{release}
+Requires: %{name}-tools = %{specrpmversion}-%{release}
 %ifarch %{cpupowerarchs}
 Provides:  cpupowerutils-devel = 1:009-0.6.p1
 Obsoletes: cpupowerutils-devel < 1:009-0.6.p1
 %endif
-Requires: %{name}-tools-libs = %{version}-%{release}
+Requires: %{name}-tools-libs = %{specrpmversion}-%{release}
 Provides: %{name}-tools-devel
 %description -n %{name}-tools-libs-devel
 This package contains the development files for the tools/ directory from
@@ -1384,7 +1384,7 @@ the kernel source.
 
 %package -n %{name}-tools-debuginfo
 Summary: Debug information for package %{name}-tools
-Requires: %{name}-debuginfo-common-%{_target_cpu} = %{version}-%{release}
+Requires: %{name}-debuginfo-common-%{_target_cpu} = %{specrpmversion}-%{release}
 AutoReqProv: no
 %description -n %{name}-tools-debuginfo
 This package provides debug information for package %{name}-tools.
@@ -1412,7 +1412,7 @@ Requires: libtraceevent
 Requires: libtracefs
 Requires: libbpf
 %ifarch %{cpupowerarchs}
-Requires: %{name}-tools-libs = %{version}-%{release}
+Requires: %{name}-tools-libs = %{specrpmversion}-%{release}
 %endif
 %description -n rtla
 The rtla meta-tool includes a set of commands that aims to analyze
@@ -1426,7 +1426,7 @@ about the properties and root causes of unexpected results.
 Epoch: %{gemini}
 %endif
 Summary: Debug information for package rtla
-Requires: %{name}-debuginfo-common-%{_target_cpu} = %{version}-%{release}
+Requires: %{name}-debuginfo-common-%{_target_cpu} = %{specrpmversion}-%{release}
 AutoReqProv: no
 %description -n rtla-debuginfo
 This package provides debug information for the rtla package.
@@ -1457,7 +1457,7 @@ to analyze the logical and timing behavior of Linux.
 Epoch: %{gemini}
 %endif
 Summary: Debug information for package rv
-Requires: %{name}-debuginfo-common-%{_target_cpu} = %{version}-%{release}
+Requires: %{name}-debuginfo-common-%{_target_cpu} = %{specrpmversion}-%{release}
 AutoReqProv: no
 %description -n rv-debuginfo
 This package provides debug information for the rv package.
@@ -4679,7 +4679,7 @@ fi\
 %if %{2}\
 %{expand:%%files %{?1:-f kernel-%{?3:%{3}-}ldsoconf.list} %{?3:%{3}-}core}\
 %{!?_licensedir:%global license %%doc}\
-%%license linux-%{KVERREL}/COPYING-%{version}-%{release}\
+%%license linux-%{KVERREL}/COPYING-%{specrpmversion}-%{release}\
 /lib/modules/%{KVERREL}%{?3:+%{3}}/vmlinuz\
 %ghost /%{image_install_path}/vmlinuz-%{KVERREL}%{?3:+%{3}}\
 /lib/modules/%{KVERREL}%{?3:+%{3}}/.vmlinuz.hmac \
@@ -4759,7 +4759,7 @@ fi\
 %endif\
 %if %{with_dtbloader} && ("%{?3}" == "" || "%{?3}" == "debug")\
 %{expand:%%files %{?3:%{3}-}uki-dtbloader}\
-%%license linux-%{KVERREL}/COPYING-%{version}-%{release}\
+%%license linux-%{KVERREL}/COPYING-%{specrpmversion}-%{release}\
 %dir /lib/modules\
 %dir /lib/modules/%{KVERREL}%{?3:+%{3}}\
 /lib/modules/%{KVERREL}%{?3:+%{3}}/System.map\

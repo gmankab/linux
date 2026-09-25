@@ -3794,15 +3794,6 @@ pushd tools/verification/rv/
 popd
 pushd tools/tracing/rtla/
 %{tools_make} DESTDIR=%{buildroot} STRIP=/bin/true install
-rm -f %{buildroot}%{_bindir}/hwnoise
-rm -f %{buildroot}%{_bindir}/osnoise
-rm -f %{buildroot}%{_bindir}/timerlat
-(cd %{buildroot}
-
-        ln -sf rtla ./%{_bindir}/hwnoise
-        ln -sf rtla ./%{_bindir}/osnoise
-        ln -sf rtla ./%{_bindir}/timerlat
-)
 popd
 %endif
 

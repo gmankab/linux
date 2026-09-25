@@ -389,14 +389,6 @@ Summary: The Linux kernel
 %define hdrarch %_target_cpu
 %define asmarch %_target_cpu
 
-%if 0%{!?nopatches:1}
-%define nopatches 0
-%endif
-
-%if %{with_vanilla}
-%define nopatches 1
-%endif
-
 %if !%{with_debuginfo}
 %define _enable_debug_packages 0
 %endif
@@ -641,7 +633,7 @@ Summary: The Linux kernel
 
 # Should make listnewconfig fail if there's config options
 # printed out?
-%if %{nopatches}
+%if %{with_vanilla}
 %define with_configchecks 0
 %endif
 
@@ -1165,7 +1157,7 @@ Source4002: gating.yaml
 
 ## Patches needed for building this package
 
-%if !%{nopatches}
+%if !%{with_vanilla}
 
 Patch1: patch-%{patchversion}-redhat.patch
 %endif
@@ -2091,7 +2083,7 @@ cd linux-%{KVERREL}
 cp -a %{SOURCE1} .
 
 %{log_msg "Start of patch applications"}
-%if !%{nopatches}
+%if !%{with_vanilla}
 
 ApplyOptionalPatch patch-%{patchversion}-redhat.patch
 %endif

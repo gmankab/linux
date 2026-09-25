@@ -85,12 +85,7 @@
 # NB: if default compression in /usr/lib/rpm/redhat/macros ever changes,
 # this one might need tweaking (e.g. if default changes to w3.xzdio,
 # change below to w4T.xzdio):
-#
-# This is disabled on i686 as it triggers oom errors
-
-%ifnarch i686
 %define _binary_payload w3T.xzdio
-%endif
 
 Summary: The Linux kernel
 %if 0%{?fedora}
@@ -603,12 +598,6 @@ Summary: The Linux kernel
 
 # Per-arch tweaks
 
-%ifarch i686
-%define asmarch x86
-%define hdrarch i386
-%define kernel_image arch/x86/boot/bzImage
-%endif
-
 %ifarch x86_64
 %define asmarch x86
 %define kernel_image arch/x86/boot/bzImage
@@ -747,11 +736,7 @@ Version: %{specrpmversion}
 Release: %{pkg_release}
 # DO NOT CHANGE THE 'ExclusiveArch' LINE TO TEMPORARILY EXCLUDE AN ARCHITECTURE BUILD.
 # SET %%nobuildarches (ABOVE) INSTEAD
-%if 0%{?fedora}
 ExclusiveArch: noarch x86_64 s390x aarch64 ppc64le riscv64
-%else
-ExclusiveArch: noarch i386 i686 x86_64 s390x aarch64 ppc64le riscv64
-%endif
 ExclusiveOS: Linux
 %ifnarch %{nobuildarches}
 Requires: %{name}-core-uname-r = %{KVERREL}
@@ -831,7 +816,7 @@ BuildRequires: swig
 %ifnarch s390x
 BuildRequires: pciutils-devel
 %endif
-%ifarch i686 x86_64
+%ifarch x86_64
 BuildRequires: libnl3-devel
 %endif
 %endif
@@ -2795,7 +2780,7 @@ BuildKernel() {
     cp -a include $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/include
     # Cross-reference from include/perf/events/sof.h
     cp -a sound/soc/sof/sof-audio.h $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/sound/soc/sof
-%ifarch i686 x86_64
+%ifarch x86_64
     # files for 'make prepare' to succeed with kernel-devel
     cp -a --parents arch/x86/entry/syscalls/syscall_32.tbl $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/
     cp -a --parents arch/x86/entry/syscalls/syscall_64.tbl $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/
@@ -4282,7 +4267,7 @@ fi\
 %{expand:%%kernel_variant_posttrans %{?-v*:-v %{-v*}}}\
 %{expand:%%post %{?-v*:%{-v*}-}core}\
 %{-r:\
-if [ `uname -i` == "x86_64" -o `uname -i` == "i386" ] &&\
+if [ `uname -i` == "x86_64" ] &&\
    [ -f /etc/sysconfig/kernel ]; then\
   /bin/sed -r -i -e 's/^DEFAULTKERNEL=%{-r*}$/DEFAULTKERNEL=kernel%{?-v:-%{-v*}}/' /etc/sysconfig/kernel || exit 0\
 fi}\

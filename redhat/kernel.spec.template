@@ -855,11 +855,8 @@ BuildRequires: libubsan
 BuildRequires: numactl-devel
 BuildRequires: xxd
 %endif
-BuildConflicts: rhbuildsys(DiskFree) < 500Mb
 %if %{with_debuginfo}
-BuildRequires: rpm-build, elfutils
-BuildConflicts: rpm < 4.13.0.1-19
-BuildConflicts: dwarves < 1.13
+BuildRequires: elfutils
 # Most of these should be enabled after more investigation
 %undefine _include_minidebuginfo
 %undefine _find_debuginfo_dwz_opts

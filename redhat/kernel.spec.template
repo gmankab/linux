@@ -2912,9 +2912,6 @@ BuildKernel() {
         touch $RPM_BUILD_ROOT/lib/modules/$KernelVer/modules.builtin
     fi
 
-    # Copy the System.map file for depmod to use
-    cp System.map $RPM_BUILD_ROOT/.
-
     if [[ "$Variant" == "rt" || "$Variant" == "rt-debug" || "$Variant" == "rt-64k" || "$Variant" == "rt-64k-debug" || "$Variant" == "automotive" || "$Variant" == "automotive-debug" ]]; then
 	%{log_msg "Skipping efiuki build"}
     else
@@ -3171,8 +3168,6 @@ BuildKernel() {
     }
 
     # Cleanup
-    %{log_msg "Cleanup build files"}
-    rm -f $RPM_BUILD_ROOT/System.map
     %{log_msg "Remove depmod files"}
     remove_depmod_files
 

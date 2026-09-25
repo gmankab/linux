@@ -298,9 +298,6 @@ Summary: The Linux kernel
 # Control whether to install the vdso directories.
 %define with_vdso_install %{?_without_vdso_install: 0} %{?!_without_vdso_install: 1}
 #
-# should we do C=1 builds with sparse
-%define with_sparse    %{?_with_sparse:       1} %{?!_with_sparse:       0}
-#
 # Cross compile requested?
 %define with_cross    %{?_with_cross:         1} %{?!_with_cross:        0}
 
@@ -574,11 +571,6 @@ Summary: The Linux kernel
 %define with_debug 0
 %endif
 
-# sparse blows up on ppc
-%ifnarch ppc64le
-%define with_sparse 0
-%endif
-
 # zfcpdump mechanism is s390 only
 %ifnarch s390x
 %define with_zfcpdump 0
@@ -774,9 +766,6 @@ BuildRequires: rsync
 %endif
 %if %{with_doc}
 BuildRequires: xmlto, asciidoc, python3-sphinx, python3-sphinx_rtd_theme
-%endif
-%if %{with_sparse}
-BuildRequires: sparse
 %endif
 %if %{with_perf}
 BuildRequires: zlib-devel binutils-devel newt-devel perl(ExtUtils::Embed) bison flex xz-devel
@@ -2293,10 +2282,6 @@ cd ..
 rm -rf %{buildroot_unstripped}
 mkdir -p %{buildroot_unstripped}
 
-%if %{with_sparse}
-%define sparse_mflags	C=1
-%endif
-
 cp_vmlinux()
 {
   eu-strip --remove-comment -o "$2" "$1"
@@ -2418,9 +2403,9 @@ BuildKernel() {
     %{log_msg "Setup build-ids"}
     # This ensures build-ids are unique to allow parallel debuginfo
     perl -p -i -e "s/^CONFIG_BUILD_SALT.*/CONFIG_BUILD_SALT=\"%{KVERREL}\"/" .config
-    %{make} ARCH=$Arch KCFLAGS="$KCFLAGS" WITH_GCOV="%{?with_gcov}" %{?_smp_mflags} $MakeTarget %{?sparse_mflags} %{?kernel_mflags}
+    %{make} ARCH=$Arch KCFLAGS="$KCFLAGS" WITH_GCOV="%{?with_gcov}" %{?_smp_mflags} $MakeTarget %{?kernel_mflags}
     if [ $DoModules -eq 1 ]; then
-	%{make} ARCH=$Arch KCFLAGS="$KCFLAGS" WITH_GCOV="%{?with_gcov}" %{?_smp_mflags} modules %{?sparse_mflags} || exit 1
+	%{make} ARCH=$Arch KCFLAGS="$KCFLAGS" WITH_GCOV="%{?with_gcov}" %{?_smp_mflags} modules || exit 1
     fi
 
     %{log_msg "Setup RPM_BUILD_ROOT directories"}

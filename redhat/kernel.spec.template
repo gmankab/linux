@@ -2620,9 +2620,6 @@ BuildKernel() {
     fi
     cp Module.symvers $RPM_BUILD_ROOT/lib/modules/$KernelVer/build
     cp System.map $RPM_BUILD_ROOT/lib/modules/$KernelVer/build
-    if [ -s Module.markers ]; then
-      cp Module.markers $RPM_BUILD_ROOT/lib/modules/$KernelVer/build
-    fi
 
     # create the kABI metadata for use in packaging
     # NOTENOTE: the name symvers is used by the rpm backend

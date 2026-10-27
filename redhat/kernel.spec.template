@@ -3311,50 +3311,50 @@ popd
     popd
    pushd tools/power/x86/x86_energy_perf_policy/
    %{log_msg "build x86_energy_perf_policy"}
-   %{tools_make}
+   %{tools_make} %{?_smp_mflags}
    popd
    pushd tools/power/x86/turbostat
    %{log_msg "build turbostat"}
-   %{tools_make}
+   %{tools_make} %{?_smp_mflags}
    popd
    pushd tools/power/x86/intel-speed-select
    %{log_msg "build intel-speed-select"}
-   %{tools_make}
+   %{tools_make} %{?_smp_mflags}
    popd
    pushd tools/arch/x86/intel_sdsi
    %{log_msg "build intel_sdsi"}
-   %{tools_make} CFLAGS="${RPM_OPT_FLAGS}"
+   %{tools_make} %{?_smp_mflags} CFLAGS="${RPM_OPT_FLAGS}"
    popd
 %endif
 %endif
 pushd tools/thermal/tmon/
 %{log_msg "build tmon"}
-%{tools_make}
+%{tools_make} %{?_smp_mflags}
 popd
 pushd tools/bootconfig/
 %{log_msg "build bootconfig"}
-%{tools_make}
+%{tools_make} %{?_smp_mflags}
 popd
 pushd tools/iio/
 %{log_msg "build iio"}
-%{tools_make}
+%{tools_make} %{?_smp_mflags}
 popd
 pushd tools/gpio/
 %{log_msg "build gpio"}
-%{tools_make}
+%{tools_make} %{?_smp_mflags}
 popd
 # build VM tools
 pushd tools/mm/
 %{log_msg "build slabinfo page_owner_sort"}
-%{tools_make} slabinfo page_owner_sort
+%{tools_make} %{?_smp_mflags} slabinfo page_owner_sort
 popd
 pushd tools/verification/rv/
 %{log_msg "build rv"}
-%{tools_make}
+%{tools_make} %{?_smp_mflags}
 popd
 pushd tools/tracing/rtla
 %{log_msg "build rtla"}
-%{rtla_make}
+%{rtla_make} %{?_smp_mflags}
 popd
 %endif
 

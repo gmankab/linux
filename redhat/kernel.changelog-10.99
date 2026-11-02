@@ -1,3 +1,8 @@
+* Mon Nov 02 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc1.12]
+- Fix up some mismatches for 7.4 aarch64 (Justin M. Forbes)
+- Linux v7.4.0-0.rc1
+Resolves: 
+
 * Fri Oct 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc0.d89e1d186ec9.11]
 - Linux v7.4.0-0.rc0.d89e1d186ec9
 Resolves: 

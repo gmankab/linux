@@ -367,7 +367,7 @@ rawhide_clanglto_debug_merge_request:
 # Rawhide baselines
 rawhide_baseline:
   extends: [.baseline, .trigger_rawhide, .reported_tests, .ark_latest_head,
-            .rawhide_up]
+            .rawhide_up, .ccache_save]
 
 rawhide_debug_baseline:
   extends: [.baseline, .trigger_rawhide, .reported_tests, .ark_latest_head,
@@ -383,7 +383,7 @@ rawhide_16k_debug_baseline:
 
 rawhide_clang_baseline:
   extends: [.baseline, .trigger_rawhide, .reported_tests_clang, .ark_latest_head,
-            .rawhide_clang_up, .delayed_start ]
+            .rawhide_clang_up, .delayed_start, .ccache_save]
 
 rawhide_clang_debug_baseline:
   extends: [.baseline, .trigger_rawhide, .reported_tests_clang, .ark_latest_head,
@@ -482,7 +482,7 @@ eln_realtime_64k_debug_merge_request:
 # ELN baselines
 eln_baseline:
   extends: [.baseline, .trigger_eln, .reported_tests, .ark_latest_head,
-            .eln_up]
+            .eln_up, .ccache_save]
 
 eln_debug_baseline:
   extends: [.baseline, .trigger_eln, .reported_tests, .ark_latest_head,
@@ -490,7 +490,7 @@ eln_debug_baseline:
 
 eln_clang_baseline:
   extends: [.baseline, .trigger_eln, .reported_tests_clang, .ark_latest_head,
-            .eln_clang_up]
+            .eln_clang_up, .ccache_save]
 
 eln_clang_debug_baseline:
   extends: [.baseline, .trigger_eln, .reported_tests_clang, .ark_latest_head,
@@ -629,7 +629,7 @@ c10s_automotive_debug_merge_request:
 # c10s baselines
 c10s_baseline:
   extends: [.baseline, .trigger_c10s, .no_tests, .ark_latest_head,
-            .eln_up]
+            .eln_up, .ccache_save]
 
 c10s_debug_baseline:
   extends: [.baseline, .trigger_c10s, .no_tests, .ark_latest_head,

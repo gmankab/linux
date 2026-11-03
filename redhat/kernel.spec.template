@@ -4166,11 +4166,17 @@ popd
 %endif
 
 %if %{with_kmap} && %{with_base}
-# Install kmap data files produced during %build.
+# Install kmap data files produced during %build.  The data only exists if
+# a non-debug variant was built; with_base alone does not guarantee that
+# (e.g. --without stock on ppc64le), in which case the package is empty.
 _kmap_basedir=%{_builddir}/kmap-data
 _kmap_destbase=$RPM_BUILD_ROOT%{_datadir}/%{name}-kmap-internal
 mkdir -p $_kmap_destbase
-install -m 644 $_kmap_basedir/kernel-map.json $_kmap_destbase/kernel-map-%{KVERREL}.json
+if [ -f $_kmap_basedir/kernel-map.json ]; then
+    install -m 644 $_kmap_basedir/kernel-map.json $_kmap_destbase/kernel-map-%{KVERREL}.json
+else
+    echo "warning: no kmap data was generated, %{name}-kmap-internal will be empty" >&2
+fi
 %endif
 
 ###
@@ -4766,8 +4772,7 @@ fi\
 %if %{with_kmap} && %{with_base}
 %files -n %{name}-kmap-internal
 %defattr(-,root,root)
-%dir %{_datadir}/%{name}-kmap-internal
-%{_datadir}/%{name}-kmap-internal/kernel-map-%{KVERREL}.json
+%{_datadir}/%{name}-kmap-internal/
 %endif
 
 # empty meta-package

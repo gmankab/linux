@@ -3271,7 +3271,7 @@ fi
 %global libperf_make \
   %{__make} %{?make_opts} EXTRA_CFLAGS="${RPM_OPT_FLAGS}" LDFLAGS="%{__global_ldflags}" %{?cross_opts} -C tools/lib/perf V=1
   %{log_msg "build libperf"}
-%{libperf_make} DESTDIR=$RPM_BUILD_ROOT
+%{libperf_make} %{?_smp_mflags} DESTDIR=$RPM_BUILD_ROOT
 %endif
 
 %global tools_make \

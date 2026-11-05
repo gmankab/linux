@@ -172,7 +172,7 @@ Summary: The Linux kernel
 %define tarfile_release %%SPECTARFILE_RELEASE%%
 # This is needed to do merge window version magic
 %define patchlevel %%SPECKPATCHLEVEL%%
-# This allows pkg_release to have configurable %%{?dist} tag
+# The Release tag, including the configurable %%{?dist} tag
 %define specrelease %%SPECRELEASE%%
 # This defines the kabi tarball version
 %define kabiversion %%SPECKABIVERSION%%
@@ -184,8 +184,6 @@ Summary: The Linux kernel
 #
 # End of genspec.sh variables
 #
-
-%define pkg_release %{specrelease}
 
 # libexec dir is not used by the linker, so the shared object there
 # should not be exported to RPM provides
@@ -390,14 +388,6 @@ Summary: The Linux kernel
 %define hdrarch %_target_cpu
 %define asmarch %_target_cpu
 
-%if 0%{!?nopatches:1}
-%define nopatches 0
-%endif
-
-%if %{with_vanilla}
-%define nopatches 1
-%endif
-
 %if !%{with_debuginfo}
 %define _enable_debug_packages 0
 %endif
@@ -542,10 +532,6 @@ Summary: The Linux kernel
 %define with_kabidwchk 0
 %endif
 
-%if %{with_vdso_install}
-%define use_vdso 1
-%endif
-
 %ifnarch noarch
 %define with_kernel_abi_stablelists 0
 %endif
@@ -609,7 +595,7 @@ Summary: The Linux kernel
 %define hdrarch powerpc
 %define make_target vmlinux
 %define kernel_image vmlinux
-%define use_vdso 0
+%define with_vdso_install 0
 %endif
 
 %ifarch s390x
@@ -635,7 +621,7 @@ Summary: The Linux kernel
 
 # Should make listnewconfig fail if there's config options
 # printed out?
-%if %{nopatches}
+%if %{with_vanilla}
 %define with_configchecks 0
 %endif
 
@@ -683,12 +669,6 @@ Summary: The Linux kernel
 # Architectures we build tools/cpupower on
 %define cpupowerarchs x86_64 ppc64le aarch64 riscv64
 
-%if 0%{?use_vdso}
-%define _use_vdso 1
-%else
-%define _use_vdso 0
-%endif
-
 # short-hand for "are we building base/non-debug variants of ...?"
 %if %{with_stock} && %{with_base}
 %define with_stock_base 1
@@ -734,7 +714,7 @@ Name: %{package_name}
 License: ((GPL-2.0-only WITH Linux-syscall-note) OR CDDL-1.0) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND 0BSD AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSD-3-Clause-Clear AND CC0-1.0 AND GFDL-1.1-no-invariants-or-later AND GPL-1.0-or-later AND (GPL-1.0-or-later WITH Linux-syscall-note) AND GPL-2.0-only AND (GPL-2.0-only OR CDDL-1.0) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-only) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-or-later) AND (GPL-2.0-only WITH Linux-syscall-note) AND GPL-2.0-or-later AND (GPL-2.0-or-later OR CC-BY-4.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND ISC AND LGPL-2.0-or-later AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND LGPL-2.1-only AND (LGPL-2.1-only WITH Linux-syscall-note) AND LGPL-2.1-or-later AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND (Linux-OpenIB OR GPL-2.0-only) AND (Linux-OpenIB OR GPL-2.0-only OR BSD-2-Clause) AND Linux-man-pages-copyleft AND MIT AND (MPL-1.1 OR GPL-2.0-only) AND (X11 OR GPL-2.0-only) AND (X11 OR GPL-2.0-or-later) AND Zlib AND (copyleft-next-0.3.1 OR GPL-2.0-or-later)
 URL: https://www.kernel.org/
 Version: %{specrpmversion}
-Release: %{pkg_release}
+Release: %{specrelease}
 # DO NOT CHANGE THE 'ExclusiveArch' LINE TO TEMPORARILY EXCLUDE AN ARCHITECTURE BUILD.
 # SET %%nobuildarches (ABOVE) INSTEAD
 ExclusiveArch: noarch x86_64 s390x aarch64 ppc64le riscv64
@@ -1154,7 +1134,7 @@ Source4002: gating.yaml
 
 ## Patches needed for building this package
 
-%if !%{nopatches}
+%if !%{with_vanilla}
 
 Patch1: patch-%{patchversion}-redhat.patch
 %endif
@@ -2061,7 +2041,7 @@ cd linux-%{KVERREL}
 cp -a %{SOURCE1} .
 
 %{log_msg "Start of patch applications"}
-%if !%{nopatches}
+%if !%{with_vanilla}
 
 ApplyOptionalPatch patch-%{patchversion}-redhat.patch
 %endif
@@ -3202,56 +3182,56 @@ cd linux-%{KVERREL}
 
 %if %{with_debug}
 %if %{with_realtime}
-BuildKernel %make_target %kernel_image %{_use_vdso} rt-debug
+BuildKernel %make_target %kernel_image %{with_vdso_install} rt-debug
 %endif
 
 %if %{with_realtime_arm64_64k}
-BuildKernel %make_target %kernel_image %{_use_vdso} rt-64k-debug
+BuildKernel %make_target %kernel_image %{with_vdso_install} rt-64k-debug
 %endif
 
 %if %{with_automotive} && !%{with_automotive_build}
-BuildKernel %make_target %kernel_image %{_use_vdso} automotive-debug
+BuildKernel %make_target %kernel_image %{with_vdso_install} automotive-debug
 %endif
 
 %if %{with_arm64_16k}
-BuildKernel %make_target %kernel_image %{_use_vdso} 16k-debug
+BuildKernel %make_target %kernel_image %{with_vdso_install} 16k-debug
 %endif
 
 %if %{with_arm64_64k}
-BuildKernel %make_target %kernel_image %{_use_vdso} 64k-debug
+BuildKernel %make_target %kernel_image %{with_vdso_install} 64k-debug
 %endif
 
 %if %{with_stock}
-BuildKernel %make_target %kernel_image %{_use_vdso} debug
+BuildKernel %make_target %kernel_image %{with_vdso_install} debug
 %endif
 %endif
 
 %if %{with_zfcpdump}
-BuildKernel %make_target %kernel_image %{_use_vdso} zfcpdump
+BuildKernel %make_target %kernel_image %{with_vdso_install} zfcpdump
 %endif
 
 %if %{with_arm64_16k_base}
-BuildKernel %make_target %kernel_image %{_use_vdso} 16k
+BuildKernel %make_target %kernel_image %{with_vdso_install} 16k
 %endif
 
 %if %{with_arm64_64k_base}
-BuildKernel %make_target %kernel_image %{_use_vdso} 64k
+BuildKernel %make_target %kernel_image %{with_vdso_install} 64k
 %endif
 
 %if %{with_realtime_base}
-BuildKernel %make_target %kernel_image %{_use_vdso} rt
+BuildKernel %make_target %kernel_image %{with_vdso_install} rt
 %endif
 
 %if %{with_realtime_arm64_64k_base}
-BuildKernel %make_target %kernel_image %{_use_vdso} rt-64k
+BuildKernel %make_target %kernel_image %{with_vdso_install} rt-64k
 %endif
 
 %if %{with_automotive_base}
-BuildKernel %make_target %kernel_image %{_use_vdso} automotive
+BuildKernel %make_target %kernel_image %{with_vdso_install} automotive
 %endif
 
 %if %{with_stock_base}
-BuildKernel %make_target %kernel_image %{_use_vdso}
+BuildKernel %make_target %kernel_image %{with_vdso_install}
 %endif
 
 %ifnarch noarch %{nobuildarches}
@@ -4664,7 +4644,7 @@ fi\
 #
 # This macro defines the %%files sections for a kernel package
 # and its devel and debuginfo packages.
-#	%%kernel_variant_files <use_vdso> <condition> <subpackage>
+#	%%kernel_variant_files <with_vdso_install> <condition> <subpackage>
 #
 # Arguments:
 #   %1 - Whether VDSO was built (1=yes, 0=no) - controls if vdso files are included
@@ -4797,31 +4777,31 @@ fi\
 %endif\
 %{nil}
 
-%kernel_variant_files %{_use_vdso} %{with_stock_base}
+%kernel_variant_files %{with_vdso_install} %{with_stock_base}
 %if %{with_stock}
-%kernel_variant_files %{_use_vdso} %{with_debug} debug
+%kernel_variant_files %{with_vdso_install} %{with_debug} debug
 %endif
 %if %{with_arm64_16k}
-%kernel_variant_files %{_use_vdso} %{with_debug} 16k-debug
+%kernel_variant_files %{with_vdso_install} %{with_debug} 16k-debug
 %endif
 %if %{with_arm64_64k}
-%kernel_variant_files %{_use_vdso} %{with_debug} 64k-debug
+%kernel_variant_files %{with_vdso_install} %{with_debug} 64k-debug
 %endif
-%kernel_variant_files %{_use_vdso} %{with_realtime_base} rt
+%kernel_variant_files %{with_vdso_install} %{with_realtime_base} rt
 %if %{with_realtime}
-%kernel_variant_files %{_use_vdso} %{with_debug} rt-debug
+%kernel_variant_files %{with_vdso_install} %{with_debug} rt-debug
 %endif
-%kernel_variant_files %{_use_vdso} %{with_automotive_base} automotive
+%kernel_variant_files %{with_vdso_install} %{with_automotive_base} automotive
 %if %{with_automotive} && !%{with_automotive_build}
-%kernel_variant_files %{_use_vdso} %{with_debug} automotive-debug
+%kernel_variant_files %{with_vdso_install} %{with_debug} automotive-debug
 %endif
 
-%kernel_variant_files %{_use_vdso} %{with_zfcpdump} zfcpdump
-%kernel_variant_files %{_use_vdso} %{with_arm64_16k_base} 16k
-%kernel_variant_files %{_use_vdso} %{with_arm64_64k_base} 64k
-%kernel_variant_files %{_use_vdso} %{with_realtime_arm64_64k_base} rt-64k
+%kernel_variant_files %{with_vdso_install} %{with_zfcpdump} zfcpdump
+%kernel_variant_files %{with_vdso_install} %{with_arm64_16k_base} 16k
+%kernel_variant_files %{with_vdso_install} %{with_arm64_64k_base} 64k
+%kernel_variant_files %{with_vdso_install} %{with_realtime_arm64_64k_base} rt-64k
 %if %{with_realtime_arm64_64k}
-%kernel_variant_files %{_use_vdso} %{with_debug} rt-64k-debug
+%kernel_variant_files %{with_vdso_install} %{with_debug} rt-64k-debug
 %endif
 
 %ifnarch noarch %{nobuildarches}

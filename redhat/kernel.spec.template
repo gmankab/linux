@@ -2629,9 +2629,6 @@ BuildKernel() {
     fi
     cp Module.symvers $RPM_BUILD_ROOT/lib/modules/$KernelVer/build
     cp System.map $RPM_BUILD_ROOT/lib/modules/$KernelVer/build
-    if [ -s Module.markers ]; then
-      cp Module.markers $RPM_BUILD_ROOT/lib/modules/$KernelVer/build
-    fi
 
     # create the kABI metadata for use in packaging
     # NOTENOTE: the name symvers is used by the rpm backend
@@ -2787,12 +2784,6 @@ BuildKernel() {
     if [ -d arch/$Arch/scripts ]; then
       cp -a arch/$Arch/scripts $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/arch/%{_arch} || :
     fi
-    if [ -f arch/$Arch/*lds ]; then
-      cp -a arch/$Arch/*lds $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/arch/%{_arch}/ || :
-    fi
-    if [ -f arch/%{asmarch}/kernel/module.lds ]; then
-      cp -a --parents arch/%{asmarch}/kernel/module.lds $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/
-    fi
     find $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/scripts \( -iname "*.o" -o -iname "*.cmd" \) -exec rm -f {} +
 %ifarch ppc64le
     cp -a --parents arch/powerpc/lib/crtsavres.[So] $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/
@@ -2929,9 +2920,6 @@ BuildKernel() {
         touch $RPM_BUILD_ROOT/lib/modules/$KernelVer/modules.order
         touch $RPM_BUILD_ROOT/lib/modules/$KernelVer/modules.builtin
     fi
-
-    # Copy the System.map file for depmod to use
-    cp System.map $RPM_BUILD_ROOT/.
 
     if [[ "$Variant" == "rt" || "$Variant" == "rt-debug" || "$Variant" == "rt-64k" || "$Variant" == "rt-64k-debug" || "$Variant" == "automotive" || "$Variant" == "automotive-debug" ]]; then
 	%{log_msg "Skipping efiuki build"}
@@ -3189,8 +3177,6 @@ BuildKernel() {
     }
 
     # Cleanup
-    %{log_msg "Cleanup build files"}
-    rm -f $RPM_BUILD_ROOT/System.map
     %{log_msg "Remove depmod files"}
     remove_depmod_files
 
@@ -4196,10 +4182,6 @@ install -m 644 $_kmap_basedir/kernel-map.json $_kmap_destbase/kernel-map-%{KVERR
 # a far more sophisticated hardlink implementation.
 # https://github.com/projectatomic/rpm-ostree/commit/58a79056a889be8814aa51f507b2c7a4dccee526
 #
-# The deletion of *.hardlink-temporary files is a temporary workaround
-# for this bug in the hardlink binary (fixed in util-linux 2.38):
-# https://github.com/util-linux/util-linux/issues/1602
-#
 # Arguments:
 #   %1 - Variant name (e.g., "debug", "rt"), or empty for stock kernel
 # Handles:
@@ -4218,8 +4200,7 @@ then\
     (cd /usr/src/kernels/%{KVERREL}%{?1:+%{1}} &&\
      /usr/bin/find . -type f | while read f; do\
        hardlink -c /usr/src/kernels/*%{?dist}.*/$f $f > /dev/null\
-     done;\
-     /usr/bin/find /usr/src/kernels -type f -name '*.hardlink-temporary' -delete\
+     done\
     )\
 fi\
 %endif\

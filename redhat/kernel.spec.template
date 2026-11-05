@@ -85,12 +85,7 @@
 # NB: if default compression in /usr/lib/rpm/redhat/macros ever changes,
 # this one might need tweaking (e.g. if default changes to w3.xzdio,
 # change below to w4T.xzdio):
-#
-# This is disabled on i686 as it triggers oom errors
-
-%ifnarch i686
 %define _binary_payload w3T.xzdio
-%endif
 
 Summary: The Linux kernel
 %if 0%{?fedora}
@@ -311,9 +306,6 @@ Summary: The Linux kernel
 #
 # Control whether to install the vdso directories.
 %define with_vdso_install %{?_without_vdso_install: 0} %{?!_without_vdso_install: 1}
-#
-# should we do C=1 builds with sparse
-%define with_sparse    %{?_with_sparse:       1} %{?!_with_sparse:       0}
 #
 # Cross compile requested?
 %define with_cross    %{?_with_cross:         1} %{?!_with_cross:        0}
@@ -588,11 +580,6 @@ Summary: The Linux kernel
 %define with_debug 0
 %endif
 
-# sparse blows up on ppc
-%ifnarch ppc64le
-%define with_sparse 0
-%endif
-
 # zfcpdump mechanism is s390 only
 %ifnarch s390x
 %define with_zfcpdump 0
@@ -611,12 +598,6 @@ Summary: The Linux kernel
 %endif
 
 # Per-arch tweaks
-
-%ifarch i686
-%define asmarch x86
-%define hdrarch i386
-%define kernel_image arch/x86/boot/bzImage
-%endif
 
 %ifarch x86_64
 %define asmarch x86
@@ -756,11 +737,7 @@ Version: %{specrpmversion}
 Release: %{pkg_release}
 # DO NOT CHANGE THE 'ExclusiveArch' LINE TO TEMPORARILY EXCLUDE AN ARCHITECTURE BUILD.
 # SET %%nobuildarches (ABOVE) INSTEAD
-%if 0%{?fedora}
 ExclusiveArch: noarch x86_64 s390x aarch64 ppc64le riscv64
-%else
-ExclusiveArch: noarch i386 i686 x86_64 s390x aarch64 ppc64le riscv64
-%endif
 ExclusiveOS: Linux
 %ifnarch %{nobuildarches}
 Requires: %{name}-core-uname-r = %{KVERREL}
@@ -799,9 +776,6 @@ BuildRequires: rsync
 %if %{with_doc}
 BuildRequires: xmlto, asciidoc, python3-sphinx, python3-sphinx_rtd_theme
 %endif
-%if %{with_sparse}
-BuildRequires: sparse
-%endif
 %if %{with_perf}
 BuildRequires: zlib-devel binutils-devel newt-devel perl(ExtUtils::Embed) bison flex xz-devel
 BuildRequires: audit-libs-devel python3-setuptools
@@ -839,7 +813,7 @@ BuildRequires: swig
 %ifnarch s390x
 BuildRequires: pciutils-devel
 %endif
-%ifarch i686 x86_64
+%ifarch x86_64
 BuildRequires: libnl3-devel
 %endif
 %endif
@@ -2293,10 +2267,6 @@ cd ..
 rm -rf %{buildroot_unstripped}
 mkdir -p %{buildroot_unstripped}
 
-%if %{with_sparse}
-%define sparse_mflags	C=1
-%endif
-
 cp_vmlinux()
 {
   eu-strip --remove-comment -o "$2" "$1"
@@ -2418,9 +2388,9 @@ BuildKernel() {
     %{log_msg "Setup build-ids"}
     # This ensures build-ids are unique to allow parallel debuginfo
     perl -p -i -e "s/^CONFIG_BUILD_SALT.*/CONFIG_BUILD_SALT=\"%{KVERREL}\"/" .config
-    %{make} ARCH=$Arch KCFLAGS="$KCFLAGS" WITH_GCOV="%{?with_gcov}" %{?_smp_mflags} $MakeTarget %{?sparse_mflags} %{?kernel_mflags}
+    %{make} ARCH=$Arch KCFLAGS="$KCFLAGS" WITH_GCOV="%{?with_gcov}" %{?_smp_mflags} $MakeTarget %{?kernel_mflags}
     if [ $DoModules -eq 1 ]; then
-	%{make} ARCH=$Arch KCFLAGS="$KCFLAGS" WITH_GCOV="%{?with_gcov}" %{?_smp_mflags} modules %{?sparse_mflags} || exit 1
+	%{make} ARCH=$Arch KCFLAGS="$KCFLAGS" WITH_GCOV="%{?with_gcov}" %{?_smp_mflags} modules || exit 1
     fi
 
     %{log_msg "Setup RPM_BUILD_ROOT directories"}
@@ -2570,16 +2540,8 @@ BuildKernel() {
 %endif
 
     %{log_msg "Add VDSO files"}
-    # add an a noop %%defattr statement 'cause rpm doesn't like empty file list files
-    echo '%%defattr(-,-,-)' > ../kernel${Variant:+-${Variant}}-ldsoconf.list
     if [ $DoVDSO -ne 0 ]; then
         %{make} ARCH=$Arch INSTALL_MOD_PATH=$RPM_BUILD_ROOT vdso_install KERNELRELEASE=$KernelVer
-        if [ -s ldconfig-kernel.conf ]; then
-             install -D -m 444 ldconfig-kernel.conf \
-                $RPM_BUILD_ROOT/etc/ld.so.conf.d/kernel-$KernelVer.conf
-	     echo /etc/ld.so.conf.d/kernel-$KernelVer.conf >> ../kernel${Variant:+-${Variant}}-ldsoconf.list
-        fi
-
         rm -rf $RPM_BUILD_ROOT/lib/modules/$KernelVer/vdso/.build-id
     fi
 
@@ -2779,7 +2741,7 @@ BuildKernel() {
     cp -a include $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/include
     # Cross-reference from include/perf/events/sof.h
     cp -a sound/soc/sof/sof-audio.h $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/sound/soc/sof
-%ifarch i686 x86_64
+%ifarch x86_64
     # files for 'make prepare' to succeed with kernel-devel
     cp -a --parents arch/x86/entry/syscalls/syscall_32.tbl $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/
     cp -a --parents arch/x86/entry/syscalls/syscall_64.tbl $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/
@@ -4326,7 +4288,7 @@ exit 0\
 %{expand:%%kernel_variant_verify %{?-v*:-v %{-v*}}}\
 %{expand:%%post %{?-v*:%{-v*}-}core}\
 %{-r:\
-if [ `uname -i` == "x86_64" -o `uname -i` == "i386" ] &&\
+if [ `uname -i` == "x86_64" ] &&\
    [ -f /etc/sysconfig/kernel ]; then\
   /bin/sed -r -i -e 's/^DEFAULTKERNEL=%{-r*}$/DEFAULTKERNEL=kernel%{?-v:-%{-v*}}/' /etc/sysconfig/kernel || exit 0\
 fi}\
@@ -4722,7 +4684,7 @@ fi\
 #
 %define kernel_variant_files() \
 %if %{2}\
-%{expand:%%files %{?1:-f kernel-%{?3:%{3}-}ldsoconf.list} %{?3:%{3}-}core}\
+%{expand:%%files %{?3:%{3}-}core}\
 %{!?_licensedir:%global license %%doc}\
 %%license linux-%{KVERREL}/COPYING-%{specrpmversion}-%{release}\
 /lib/modules/%{KVERREL}%{?3:+%{3}}/vmlinuz\

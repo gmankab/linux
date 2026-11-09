@@ -1,3 +1,7 @@
+* Mon Nov 09 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc2.18]
+- Linux v7.4.0-0.rc2
+Resolves: 
+
 * Sun Nov 08 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc1.fa4ad798f6f6.17]
 - redhat: spec: fix tools_variant detection (Nico Pache)
 - mptsas, mptscsih, mptbase: disable the drivers (Tomas Henzl)

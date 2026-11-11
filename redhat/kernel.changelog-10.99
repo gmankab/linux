@@ -1,3 +1,7 @@
+* Wed Nov 11 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc2.067c5c24cef2.20]
+- Linux v7.4.0-0.rc2.067c5c24cef2
+Resolves: 
+
 * Tue Nov 10 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc2.b3dfbde62cf1.19]
 - redhat/configs: riscv: Misc fixes for K3 and DP1000 (Jennifer Berringer)
 - redhat/configs: enable tc modules required by tc-testing selftests (Ivan Vecera)

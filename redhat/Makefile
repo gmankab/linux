@@ -956,7 +956,7 @@ dist-brew distg-brew: DISTRO=$(if $(DISTRO_USERDEF),$(DISTRO_USERDEF),rhel)
 dist-brew distg-brew: DIST=$(if $(DIST_USERDEF),$(DIST_USERDEF),.el$(RHEL_MAJOR))
 dist-brew distg-brew: BUILD_PROFILE=$(if $(BUILD_PROFILE_USERDEF),$(BUILD_PROFILE_USERDEF))
 dist-brew distg-brew: BUILD_TARGET=$(if $(BUILD_TARGET_USERDEF),$(BUILD_TARGET_USERDEF))
-dist-brew distg-brew dist-koji distg_koji:
+dist-brew distg-brew dist-koji distg-koji:
 	$(MAKE) _$@
 
 _dist-brew _dist-koji: _dist-%: dist-vr-check dist-srpm

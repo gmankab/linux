@@ -1,3 +1,7 @@
+* Wed Nov 18 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.20eef29b7c84.27]
+- Linux v7.4.0-0.rc3.20eef29b7c84
+Resolves: 
+
 * Tue Nov 17 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.666539eecdf4.26]
 - redhat/self-test: update data for exported RHTEST and ARCH_MACH (Jan Stancek)
 - redhat/Makefile: export AUTOMOTIVE_BUILD for automotive sub-makes (Jan Stancek)

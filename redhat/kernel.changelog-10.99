@@ -1,3 +1,8 @@
+* Thu Nov 19 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.4405c18c95d2.28]
+- redhat/configs: automotive: enable TOUCHSCREEN_ILITEK (Jared Kangas)
+- Linux v7.4.0-0.rc3.4405c18c95d2
+Resolves: 
+
 * Wed Nov 18 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.20eef29b7c84.27]
 - Linux v7.4.0-0.rc3.20eef29b7c84
 Resolves: 

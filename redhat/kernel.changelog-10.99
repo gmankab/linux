@@ -1,3 +1,7 @@
+* Sun Nov 22 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.4843f6873f7c.31]
+- Linux v7.4.0-0.rc3.4843f6873f7c
+Resolves: 
+
 * Sat Nov 21 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc3.c44104f3642d.30]
 - redhat/configs: enable NVIDIA GB10 (Jiri Benc)
 - Linux v7.4.0-0.rc3.c44104f3642d

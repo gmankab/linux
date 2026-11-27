@@ -1,3 +1,14 @@
+* Fri Nov 27 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.9437ee8b6cf6.36]
+- redhat: add net/openvswitch kselftests to kernel-selftests-internal (Timothy Redaelli) [RHEL-286991]
+- redhat: drop duplicate _smp_mflags on modules_install (Jan Stancek)
+- redhat: build libperf with -j (Jan Stancek)
+- redhat: run headers_install with -j in %%install (Jan Stancek)
+- redhat: build dtbs with -j (Jan Stancek)
+- redhat: build the bootstrap bpftool with -j (Jan Stancek)
+- redhat: build the small tools with -j (Jan Stancek)
+- Linux v7.4.0-0.rc4.9437ee8b6cf6
+Resolves: RHEL-286991
+
 * Thu Nov 26 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.25faec9ce61c.35]
 - Linux v7.4.0-0.rc4.25faec9ce61c
 Resolves: 

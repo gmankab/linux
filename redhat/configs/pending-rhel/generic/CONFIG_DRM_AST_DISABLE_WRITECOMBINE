@@ -1,0 +1,18 @@
+# ~~~
+# Symbol: DRM_AST_DISABLE_WRITECOMBINE [=n]
+# Type  : bool
+# Defined at drivers/gpu/drm/ast/Kconfig:17
+#   Prompt: Disable Write Combine mapping of VRAM
+#   Depends on: HAS_IOMEM [=y] && DRM [=y] && DRM_AST [=m] && (PREEMPT_RT [=y] || COMPILE_TEST [=n])
+#   Location:
+#     -> Device Drivers
+#       -> Graphics support
+#         -> Direct Rendering Manager (XFree86 4.1.0 and higher DRI support) (DRM [=y])
+#           -> AST server chips (DRM_AST [=m])
+#             -> Disable Write Combine mapping of VRAM (DRM_AST_DISABLE_WRITECOMBINE [=n])
+# 
+# 
+# 
+# ~~~
+# Commit: 204a4125a7e3 (drm/ast: Add an option to disable Write-Combine)
+# CONFIG_DRM_AST_DISABLE_WRITECOMBINE is not set

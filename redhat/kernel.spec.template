@@ -897,7 +897,9 @@ BuildRequires: tpm2-tools
 %endif
 
 %if %{with_dtbloader}
+%if 0%{?fedora} < 45
 BuildRequires: stubble
+%endif
 %endif
 
 %if %{with_efiuki} || %{with_dtbloader}
@@ -2906,8 +2908,11 @@ BuildKernel() {
 	# This is also required for systemd-stub to work with a GRUB provided
 	# initramfs.
 	ukify build --linux=$(realpath $KernelImage) \
+%if 0%{?fedora} < 45
+	   --hwids=/usr/share/stubble/hwids \
+%endif
 	   --sbat=@dtbloader.sbat --os-release="" --uname=$KernelVer \
-	   --hwids=/usr/share/stubble/hwids $DevicetreeAuto --output=$DtbloaderImage
+	   $DevicetreeAuto --output=$DtbloaderImage
 
 %if %{signkernel}
 	%{log_msg "Sign the DTB-loader kernel"}

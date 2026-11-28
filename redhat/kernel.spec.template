@@ -899,6 +899,8 @@ BuildRequires: tpm2-tools
 %if %{with_dtbloader}
 %if 0%{?fedora} < 45
 BuildRequires: stubble
+%else
+BuildRequires: systemd-boot-aa64
 %endif
 %endif
 
@@ -2910,8 +2912,11 @@ BuildKernel() {
 	ukify build --linux=$(realpath $KernelImage) \
 %if 0%{?fedora} < 45
 	   --hwids=/usr/share/stubble/hwids \
+%else
+	   --stub=/usr/lib/systemd/boot/efi/linux%{efi_arch}.efi.stub.alt \
 %endif
 	   --sbat=@dtbloader.sbat --os-release="" --uname=$KernelVer \
+	   --efi-arch=%{efi_arch} \
 	   $DevicetreeAuto --output=$DtbloaderImage
 
 %if %{signkernel}

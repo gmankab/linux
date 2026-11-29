@@ -340,6 +340,8 @@ Summary: The Linux kernel
 %define with_dtbloader 0
 %endif
 
+%bcond_with dtbloader_as_vmlinuz
+
 %if 0%{?fedora}
 # Kernel headers are being split out into a separate package
 %define with_headers 0
@@ -2927,6 +2929,10 @@ BuildKernel() {
 	pushd $(dirname $DtbloaderImage)
 	sha512hmac $(basename $DtbloaderImage) > .$(basename $DtbloaderImage).hmac
 	popd
+%if %{with dtbloader_as_vmlinuz}
+	cp $DtbloaderImage $RPM_BUILD_ROOT/%{image_install_path}/$InstallName-$KernelVer
+	cp $DtbloaderImage $RPM_BUILD_ROOT/lib/modules/$KernelVer/$InstallName
+%endif
     fi # -z "$Variant" || "$Variant" == "debug"
 # with_dtbloader
 %endif

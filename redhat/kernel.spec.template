@@ -2894,8 +2894,8 @@ BuildKernel() {
 
 	pushd $DtbPath
 	Dtbs=""
-	for i in x1 sc8?80x; do
-	    Dtbs="$Dtbs $(ls $i*.dtb | grep -v -E 'el2|devkit|crd|qcp|primus')"
+	for i in x1 sc8?80x sm8150- sdm845-; do
+	    Dtbs="$Dtbs $(ls $i*.dtb | grep -v -E 'el2|devkit|crd|qcp|primus|vayu')"
 	done
 	popd
 
